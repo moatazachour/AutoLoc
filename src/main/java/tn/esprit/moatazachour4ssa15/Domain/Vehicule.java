@@ -1,5 +1,6 @@
 package tn.esprit.moatazachour4ssa15.Domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -44,10 +45,11 @@ public class Vehicule {
     @ManyToOne
     Agence agence;
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.EAGER)
     List<Equipement> equipements;
 
     @OneToMany(mappedBy = "vehicle")
+    @JsonIgnore
     List<Reservation> reservations;
 
 }

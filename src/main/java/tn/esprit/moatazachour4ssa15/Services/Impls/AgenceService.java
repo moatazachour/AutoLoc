@@ -17,6 +17,7 @@ public class AgenceService implements IAgenceService {
 
     @Override
     public Agence create(Agence Agence) {
+        validate(Agence);
         return agenceRepository.save(Agence);
     }
 
@@ -28,16 +29,24 @@ public class AgenceService implements IAgenceService {
 
     @Override
     public Agence update(Agence Agence) {
+        getById(Agence.getIdAgence());
+        validate(Agence);
         return agenceRepository.save(Agence);
     }
 
     @Override
     public void delete(Long id) {
-        agenceRepository.deleteById(id);
+        agenceRepository.delete(getById(id));
     }
 
     @Override
     public List<Agence> getAll() {
         return agenceRepository.findAll();
+    }
+
+    private void validate(Agence agence) {
+        if (agence.getNom() == null || agence.getNom().isBlank()) {
+            throw new IllegalArgumentException("Le nom de l'agence est obligatoire");
+        }
     }
 }

@@ -17,6 +17,7 @@ public class ClientService implements IClientService {
 
     @Override
     public Client create(Client client) {
+        validate(client);
         return clientRepository.save(client);
     }
 
@@ -28,16 +29,24 @@ public class ClientService implements IClientService {
 
     @Override
     public Client update(Client client) {
+        getById(client.getIdClient());
+        validate(client);
         return clientRepository.save((client));
     }
 
     @Override
     public void delete(Long id) {
-        clientRepository.deleteById(id);
+        clientRepository.delete(getById(id));
     }
 
     @Override
     public List<Client> getAll() {
         return clientRepository.findAll();
+    }
+
+    private void validate(Client client) {
+        if (client.getNumPermis() == null || client.getNumPermis().isBlank()) {
+            throw new IllegalArgumentException("Le numéro de permis du client est obligatoire");
+        }
     }
 }

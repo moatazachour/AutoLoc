@@ -1,5 +1,6 @@
 package tn.esprit.moatazachour4ssa15.Domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
@@ -27,10 +28,11 @@ public class Contrat {
     private BigDecimal montantTotal;
     private boolean valide;
 
-    @OneToMany(mappedBy = "contrat", cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
-    @JsonManagedReference
+    @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    @JsonManagedReference("contrat-paiements")
     List<Paiement> paiements;
 
     @OneToOne(mappedBy = "contrat")
+    @JsonIgnore
     Reservation reservation;
 }

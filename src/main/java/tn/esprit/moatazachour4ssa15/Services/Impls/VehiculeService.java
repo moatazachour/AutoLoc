@@ -17,6 +17,7 @@ public class VehiculeService implements IVehiculeService {
 
     @Override
     public Vehicule create(Vehicule vehicule) {
+        validate(vehicule);
         return vehiculeRepository.save(vehicule);
     }
 
@@ -28,16 +29,39 @@ public class VehiculeService implements IVehiculeService {
 
     @Override
     public Vehicule update(Vehicule vehicule) {
+        getById(vehicule.getIdVehicule());
+        validate(vehicule);
         return vehiculeRepository.save(vehicule);
     }
 
     @Override
     public void delete(Long id) {
-        vehiculeRepository.deleteById(id);
+        vehiculeRepository.delete(getById(id));
     }
 
     @Override
     public List<Vehicule> getAll() {
         return vehiculeRepository.findAll();
+    }
+
+    private void validate(Vehicule vehicule) {
+        if (vehicule.getImmatriculation() == null || vehicule.getImmatriculation().isBlank()) {
+            throw new IllegalArgumentException("L'immatriculation du véhicule est obligatoire");
+        }
+        if (vehicule.getMarque() == null || vehicule.getMarque().isBlank()) {
+            throw new IllegalArgumentException("La marque du véhicule est obligatoire");
+        }
+        if (vehicule.getModele() == null || vehicule.getModele().isBlank()) {
+            throw new IllegalArgumentException("Le modèle du véhicule est obligatoire");
+        }
+        if (vehicule.getCategorie() == null) {
+            throw new IllegalArgumentException("La catégorie du véhicule est obligatoire");
+        }
+        if (vehicule.getStatut() == null) {
+            throw new IllegalArgumentException("Le statut du véhicule est obligatoire");
+        }
+        if (vehicule.getTarifJournalier() == null || vehicule.getTarifJournalier().signum() < 0) {
+            throw new IllegalArgumentException("Le tarif journalier du véhicule doit être positif");
+        }
     }
 }

@@ -17,6 +17,7 @@ public class EquipementService implements IEquipementService {
 
     @Override
     public Equipement create(Equipement Equipement) {
+        validate(Equipement);
         return equipementRepository.save(Equipement);
     }
 
@@ -29,16 +30,24 @@ public class EquipementService implements IEquipementService {
 
     @Override
     public Equipement update(Equipement Equipement) {
+        getById(Equipement.getIdEquipement());
+        validate(Equipement);
         return equipementRepository.save(Equipement);
     }
 
     @Override
     public void delete(Long id) {
-        equipementRepository.deleteById(id);
+        equipementRepository.delete(getById(id));
     }
 
     @Override
     public List<Equipement> getAll() {
         return equipementRepository.findAll();
+    }
+
+    private void validate(Equipement equipement) {
+        if (equipement.getLibelle() == null || equipement.getLibelle().isBlank()) {
+            throw new IllegalArgumentException("Le libellé de l'équipement est obligatoire");
+        }
     }
 }

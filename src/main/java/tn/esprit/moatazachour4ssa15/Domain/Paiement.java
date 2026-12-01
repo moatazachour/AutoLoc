@@ -29,6 +29,6 @@ public class Paiement {
     ModePaiement modePaiement;
 
     @ManyToOne
-    @JsonBackReference
+    @JsonBackReference("contrat-paiements")
     Contrat contrat;
 }

@@ -1,5 +1,6 @@
 package tn.esprit.moatazachour4ssa15.Domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -22,5 +23,6 @@ public class Equipement {
     String libelle;
 
     @ManyToMany(mappedBy = "equipements")
+    @JsonIgnore
     List<Vehicule> vehicules;
 }

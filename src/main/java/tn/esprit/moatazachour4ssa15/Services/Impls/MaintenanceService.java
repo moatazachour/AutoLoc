@@ -17,6 +17,7 @@ public class MaintenanceService implements IMaintenanceService {
 
     @Override
     public Maintenance create(Maintenance Maintenance) {
+        validate(Maintenance);
         return maintenanceRepository.save(Maintenance);
     }
 
@@ -29,16 +30,28 @@ public class MaintenanceService implements IMaintenanceService {
 
     @Override
     public Maintenance update(Maintenance Maintenance) {
+        getById(Maintenance.getIdMaintenance());
+        validate(Maintenance);
         return maintenanceRepository.save(Maintenance);
     }
 
     @Override
     public void delete(Long id) {
-        maintenanceRepository.deleteById(id);
+        maintenanceRepository.delete(getById(id));
     }
 
     @Override
     public List<Maintenance> getAll() {
         return maintenanceRepository.findAll();
+    }
+
+    private void validate(Maintenance maintenance) {
+        if (maintenance.getVehicule() == null) {
+            throw new IllegalArgumentException("Le véhicule de la maintenance est obligatoire");
+        }
+        if (maintenance.getDateDebut() != null && maintenance.getDateFin() != null
+                && maintenance.getDateFin().isBefore(maintenance.getDateDebut())) {
+            throw new IllegalArgumentException("La date de fin ne peut pas être antérieure à la date de début");
+        }
     }
 }

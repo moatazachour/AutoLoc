@@ -4,7 +4,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.moatazachour4ssa15.Domain.Contrat;
 import tn.esprit.moatazachour4ssa15.Exception.ResourceNotFoundException;
-import tn.esprit.moatazachour4ssa15.Repositories.IClientRepository;
 import tn.esprit.moatazachour4ssa15.Repositories.IContratRepository;
 import tn.esprit.moatazachour4ssa15.Services.IContratService;
 
@@ -18,6 +17,10 @@ public class ContratService implements IContratService {
 
     @Override
     public Contrat create(Contrat Contrat) {
+        if (Contrat.getIdContrat() != null) {
+            throw new IllegalArgumentException("Un nouveau contrat ne doit pas porter d'identifiant");
+        }
+        validate(Contrat);
 
         if (Contrat.getPaiements() != null) {
             Contrat.getPaiements().forEach(
@@ -39,6 +42,8 @@ public class ContratService implements IContratService {
     public Contrat update(Contrat Contrat) {
         Contrat existingContrat = getById(Contrat.getIdContrat());
 
+        validate(Contrat);
+
         existingContrat.setMontantTotal(Contrat.getMontantTotal());
         // Set other values if needed in the future
         // For now we only change the contract amount
@@ -51,11 +56,17 @@ public class ContratService implements IContratService {
 
     @Override
     public void delete(Long id) {
-        contratRepository.deleteById(id);
+        contratRepository.delete(getById(id));
     }
 
     @Override
     public List<Contrat> getAll() {
         return contratRepository.findAll();
+    }
+
+    private void validate(Contrat contrat) {
+        if (contrat.getMontantTotal() == null || contrat.getMontantTotal().signum() < 0) {
+            throw new IllegalArgumentException("Le montant total du contrat doit être positif");
+        }
     }
 }

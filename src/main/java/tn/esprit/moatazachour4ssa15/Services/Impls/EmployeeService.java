@@ -13,10 +13,11 @@ import java.util.List;
 @Service
 public class EmployeeService implements IEmployeeService {
 
-    final IEmployeeRepository employeeRepository;
+    private final IEmployeeRepository employeeRepository;
 
     @Override
     public Employee create(Employee Employee) {
+        validate(Employee);
         return employeeRepository.save(Employee);
     }
 
@@ -29,16 +30,27 @@ public class EmployeeService implements IEmployeeService {
 
     @Override
     public Employee update(Employee Employee) {
+        getById(Employee.getIdEmploye());
+        validate(Employee);
         return employeeRepository.save(Employee);
     }
 
     @Override
     public void delete(Long id) {
-        employeeRepository.deleteById(id);
+        employeeRepository.delete(getById(id));
     }
 
     @Override
     public List<Employee> getAll() {
         return employeeRepository.findAll();
+    }
+
+    private void validate(Employee employee) {
+        if (employee.getNom() == null || employee.getNom().isBlank()) {
+            throw new IllegalArgumentException("Le nom de l'employé est obligatoire");
+        }
+        if (employee.getAgence() == null) {
+            throw new IllegalArgumentException("L'agence de l'employé est obligatoire");
+        }
     }
 }

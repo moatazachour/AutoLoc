@@ -17,6 +17,7 @@ public class ReservationService implements IReservationService {
 
     @Override
     public Reservation create(Reservation Reservation) {
+        validate(Reservation);
         return reservationRepository.save(Reservation);
     }
 
@@ -29,16 +30,31 @@ public class ReservationService implements IReservationService {
 
     @Override
     public Reservation update(Reservation Reservation) {
+        getById(Reservation.getIdReservation());
+        validate(Reservation);
         return reservationRepository.save(Reservation);
     }
 
     @Override
     public void delete(Long id) {
-        reservationRepository.deleteById(id);
+        reservationRepository.delete(getById(id));
     }
 
     @Override
     public List<Reservation> getAll() {
         return reservationRepository.findAll();
+    }
+
+    private void validate(Reservation reservation) {
+        if (reservation.getClient() == null) {
+            throw new IllegalArgumentException("Le client de la réservation est obligatoire");
+        }
+        if (reservation.getVehicle() == null) {
+            throw new IllegalArgumentException("Le véhicule de la réservation est obligatoire");
+        }
+        if (reservation.getDateDebut() != null && reservation.getDateFin() != null
+                && reservation.getDateFin().isBefore(reservation.getDateDebut())) {
+            throw new IllegalArgumentException("La date de fin ne peut pas être antérieure à la date de début");
+        }
     }
 }
