@@ -76,4 +76,56 @@ public class VehiculeController {
             @Parameter(description = "Identifiant du véhicule") @PathVariable Long id) {
         vehiculeService.delete(id);
     }
+
+    @Operation(summary = "Affecter un véhicule à une agence")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Véhicule affecté à l'agence avec succès"),
+            @ApiResponse(responseCode = "404", description = "Véhicule ou agence introuvable")
+    })
+    @PutMapping("/{idVehicule}/agences/{idAgence}")
+    public Vehicule assignVehiculeToAgence(@PathVariable Long idVehicule, @PathVariable Long idAgence){
+        return vehiculeService.assignVehiculeToAgence(idVehicule, idAgence);
+    }
+
+    @Operation(summary = "Désaffecter un véhicule d'une agence")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Véhicule désaffecté de l'agence avec succès"),
+            @ApiResponse(responseCode = "404", description = "Véhicule introuvable")
+    })
+    @PutMapping("/unassignedAgence/{idVehicule}/{idAgence}")
+    public Vehicule unassignVehiculeFromAgence(@PathVariable Long idVehicule, @PathVariable Long idAgence){
+        return vehiculeService.unassignedAgence(idVehicule, idAgence);
+    }
+
+    @Operation(summary = "Affecter un équipement à un véhicule")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Équipement affecté au véhicule avec succès"),
+            @ApiResponse(responseCode = "404", description = "Véhicule ou équipement introuvable")
+    })
+    @PutMapping("/{idVehicule}/equipements/{idEquipement}")
+    public Vehicule assignedToEquipement(@PathVariable Long idVehicule,@PathVariable Long idEquipement){
+        return vehiculeService.assignedToEquipement(idVehicule, idEquipement);
+    }
+
+    @Operation(summary = "Désaffecter un équipement d'un véhicule")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Équipement désaffecté du véhicule avec succès"),
+            @ApiResponse(responseCode = "404", description = "Véhicule ou équipement introuvable")
+    })
+    @DeleteMapping("/unassignedEquipement/{idVehicule}/{idEquipement}")
+    public Vehicule unassignedEquipement(@PathVariable Long idVehicule,
+                                         @PathVariable Long idEquipement) {
+        return vehiculeService.unassignedEquipement(idVehicule, idEquipement);
+    }
+
+    @Operation(summary = "Créer un véhicule et l'affecter à une agence")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Véhicule créé et affecté à l'agence avec succès"),
+            @ApiResponse(responseCode = "404", description = "Agence introuvable"),
+            @ApiResponse(responseCode = "400", description = "Données du véhicule invalides")
+    })
+    @PostMapping("/{idAgence}")
+    public Vehicule addVehiculeWithEquipementAndAssignToAgence(@RequestBody Vehicule vehicule, @PathVariable Long idAgence){
+        return vehiculeService.addVehiculeWithEquipementAndAssignToAgence(vehicule, idAgence);
+    }
 }
