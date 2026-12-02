@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.moatazachour4ssa15.Domain.Client;
 import tn.esprit.moatazachour4ssa15.Services.IClientService;
+import tn.esprit.moatazachour4ssa15.Web.DTO.ClientDTO;
+import tn.esprit.moatazachour4ssa15.Web.Mapper.ClientMapper;
 
 import java.util.List;
 
@@ -19,14 +21,15 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ClientController {
     private final IClientService clientService;
+    private final ClientMapper clientMapper;
 
     @Operation(summary = "Lister les clients")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Liste des clients")
     })
     @GetMapping
-    public List<Client> findAll() {
-        return clientService.getAll();
+    public List<ClientDTO> findAll() {
+        return clientMapper.toDtoList(clientService.getAll());
     }
 
     @Operation(summary = "Consulter un client")
@@ -35,9 +38,9 @@ public class ClientController {
             @ApiResponse(responseCode = "404", description = "Client introuvable")
     })
     @GetMapping("/{id}")
-    public Client findById(
+    public ClientDTO findById(
             @Parameter(description = "Identifiant du client") @PathVariable Long id) {
-        return clientService.getById(id);
+        return clientMapper.toDto(clientService.getById(id));
     }
 
     @Operation(summary = "Créer un client")
@@ -47,8 +50,8 @@ public class ClientController {
     })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Client create(@RequestBody Client client) {
-        return clientService.create(client);
+    public ClientDTO create(@RequestBody Client client) {
+        return clientMapper.toDto(clientService.create(client));
     }
 
     @Operation(summary = "Modifier un client")
@@ -58,11 +61,11 @@ public class ClientController {
             @ApiResponse(responseCode = "400", description = "Données invalides")
     })
     @PutMapping("/{id}")
-    public Client update(
+    public ClientDTO update(
             @Parameter(description = "Identifiant du client") @PathVariable Long id,
             @RequestBody Client client) {
         client.setIdClient(id);
-        return clientService.update(client);
+        return clientMapper.toDto(clientService.update(client));
     }
 
     @Operation(summary = "Supprimer un client")

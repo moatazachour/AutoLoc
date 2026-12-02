@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.moatazachour4ssa15.Domain.Equipement;
 import tn.esprit.moatazachour4ssa15.Services.IEquipementService;
+import tn.esprit.moatazachour4ssa15.Web.DTO.EquipementDTO;
+import tn.esprit.moatazachour4ssa15.Web.Mapper.EquipementMapper;
 
 import java.util.List;
 
@@ -19,14 +21,15 @@ import java.util.List;
 @RequiredArgsConstructor
 public class EquipementController {
     private final IEquipementService equipementService;
+    private final EquipementMapper equipementMapper;
 
     @Operation(summary = "Lister les équipements")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Liste des équipements")
     })
     @GetMapping
-    public List<Equipement> findAll() {
-        return equipementService.getAll();
+    public List<EquipementDTO> findAll() {
+        return equipementMapper.toDtoList(equipementService.getAll());
     }
 
     @Operation(summary = "Consulter un équipement")
@@ -35,9 +38,9 @@ public class EquipementController {
             @ApiResponse(responseCode = "404", description = "Équipement introuvable")
     })
     @GetMapping("/{id}")
-    public Equipement findById(
+    public EquipementDTO findById(
             @Parameter(description = "Identifiant de l'équipement") @PathVariable Long id) {
-        return equipementService.getById(id);
+        return equipementMapper.toDto(equipementService.getById(id));
     }
 
     @Operation(summary = "Créer un équipement")
@@ -47,8 +50,8 @@ public class EquipementController {
     })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Equipement create(@RequestBody Equipement equipement) {
-        return equipementService.create(equipement);
+    public EquipementDTO create(@RequestBody Equipement equipement) {
+        return equipementMapper.toDto(equipementService.create(equipement));
     }
 
     @Operation(summary = "Modifier un équipement")
@@ -58,11 +61,11 @@ public class EquipementController {
             @ApiResponse(responseCode = "400", description = "Données invalides")
     })
     @PutMapping("/{id}")
-    public Equipement update(
+    public EquipementDTO update(
             @Parameter(description = "Identifiant de l'équipement") @PathVariable Long id,
             @RequestBody Equipement equipement) {
         equipement.setIdEquipement(id);
-        return equipementService.update(equipement);
+        return equipementMapper.toDto(equipementService.update(equipement));
     }
 
     @Operation(summary = "Supprimer un équipement")

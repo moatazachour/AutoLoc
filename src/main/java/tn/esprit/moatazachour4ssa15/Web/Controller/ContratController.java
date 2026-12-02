@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.moatazachour4ssa15.Domain.Contrat;
 import tn.esprit.moatazachour4ssa15.Services.IContratService;
+import tn.esprit.moatazachour4ssa15.Web.DTO.ContratDTO;
+import tn.esprit.moatazachour4ssa15.Web.Mapper.ContratMapper;
 
 import java.util.List;
 
@@ -19,14 +21,15 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ContratController {
     private final IContratService contratService;
+    private final ContratMapper contratMapper;
 
     @Operation(summary = "Lister les contrats")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Liste des contrats")
     })
     @GetMapping
-    public List<Contrat> findAll() {
-        return contratService.getAll();
+    public List<ContratDTO> findAll() {
+        return contratMapper.toDtoList(contratService.getAll());
     }
 
     @Operation(summary = "Consulter un contrat")
@@ -35,9 +38,9 @@ public class ContratController {
             @ApiResponse(responseCode = "404", description = "Contrat introuvable")
     })
     @GetMapping("/{id}")
-    public Contrat findById(
+    public ContratDTO findById(
             @Parameter(description = "Identifiant du contrat") @PathVariable Long id) {
-        return contratService.getById(id);
+        return contratMapper.toDto(contratService.getById(id));
     }
 
     @Operation(summary = "Créer un contrat")
@@ -47,8 +50,8 @@ public class ContratController {
     })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Contrat create(@RequestBody Contrat contrat) {
-        return contratService.create(contrat);
+    public ContratDTO create(@RequestBody Contrat contrat) {
+        return contratMapper.toDto(contratService.create(contrat));
     }
 
     @Operation(summary = "Modifier un contrat")
@@ -58,11 +61,11 @@ public class ContratController {
             @ApiResponse(responseCode = "400", description = "Données invalides")
     })
     @PutMapping("/{id}")
-    public Contrat update(
+    public ContratDTO update(
             @Parameter(description = "Identifiant du contrat") @PathVariable Long id,
             @RequestBody Contrat contrat) {
         contrat.setIdContrat(id);
-        return contratService.update(contrat);
+        return contratMapper.toDto(contratService.update(contrat));
     }
 
     @Operation(summary = "Supprimer un contrat")

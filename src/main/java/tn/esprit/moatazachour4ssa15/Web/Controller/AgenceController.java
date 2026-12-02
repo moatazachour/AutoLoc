@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.moatazachour4ssa15.Domain.Agence;
 import tn.esprit.moatazachour4ssa15.Services.IAgenceService;
+import tn.esprit.moatazachour4ssa15.Web.DTO.AgenceDTO;
+import tn.esprit.moatazachour4ssa15.Web.Mapper.AgenceMapper;
 
 import java.util.List;
 
@@ -19,14 +21,15 @@ import java.util.List;
 @RequiredArgsConstructor
 public class AgenceController {
     private final IAgenceService agenceService;
+    private final AgenceMapper agenceMapper;
 
     @Operation(summary = "Lister les agences")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Liste des agences")
     })
     @GetMapping
-    public List<Agence> findAll() {
-        return agenceService.getAll();
+    public List<AgenceDTO> findAll() {
+        return agenceMapper.toDtoList(agenceService.getAll());
     }
 
     @Operation(summary = "Consulter une agence")
@@ -35,9 +38,9 @@ public class AgenceController {
             @ApiResponse(responseCode = "404", description = "Agence introuvable")
     })
     @GetMapping("/{id}")
-    public Agence findById(
+    public AgenceDTO findById(
             @Parameter(description = "Identifiant de l'agence") @PathVariable Long id) {
-        return agenceService.getById(id);
+        return agenceMapper.toDto(agenceService.getById(id));
     }
 
     @Operation(summary = "Créer une agence")
@@ -47,8 +50,8 @@ public class AgenceController {
     })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Agence create(@RequestBody Agence agence) {
-        return agenceService.create(agence);
+    public AgenceDTO create(@RequestBody Agence agence) {
+        return agenceMapper.toDto(agenceService.create(agence));
     }
 
     @Operation(summary = "Modifier une agence")
@@ -58,11 +61,11 @@ public class AgenceController {
             @ApiResponse(responseCode = "400", description = "Données invalides")
     })
     @PutMapping("/{id}")
-    public Agence update(
+    public AgenceDTO update(
             @Parameter(description = "Identifiant de l'agence") @PathVariable Long id,
             @RequestBody Agence agence) {
         agence.setIdAgence(id);
-        return agenceService.update(agence);
+        return agenceMapper.toDto(agenceService.update(agence));
     }
 
     @Operation(summary = "Supprimer une agence")

@@ -1,0 +1,663 @@
+{
+  "info": {
+    "name": "AutoLoc API - DTO",
+    "description": "Collection Postman pour l'API AutoLoc (Spring Boot + MapStruct). Toutes les réponses sont des DTO : ClientDTO ne contient pas numPermis, ReservationDTO expose idContrat au lieu de l'entité Contrat, ContratDTO expose les paiements, VehiculeDTO aplatit agence et equipements.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8081/api" },
+    { "key": "idAgence", "value": "1" },
+    { "key": "idEquipement", "value": "1" },
+    { "key": "idVehicule", "value": "3" },
+    { "key": "idClient", "value": "1" },
+    { "key": "idEmploye", "value": "1" },
+    { "key": "idReservation", "value": "1" },
+    { "key": "idContrat", "value": "7" },
+    { "key": "idMaintenance", "value": "2" }
+  ],
+  "item": [
+    {
+      "name": "Agences",
+      "item": [
+        {
+          "name": "Lister les agences (AgenceDTO)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/agences", "host": ["{{baseUrl}}"], "path": ["agences"] },
+            "description": "Réponse : AgenceDTO[] (sans collections vehicules/employees)."
+          }
+        },
+        {
+          "name": "Consulter une agence",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/agences/{{idAgence}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["agences", "{{idAgence}}"]
+            }
+          }
+        },
+        {
+          "name": "Créer une agence",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"AutoLoc Nabeul\",\n  \"ville\": \"Nabeul\",\n  \"adresse\": \"5 avenue de la Corniche\",\n  \"telephone\": \"72234567\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/agences", "host": ["{{baseUrl}}"], "path": ["agences"] },
+            "description": "Corps = entité Agence ; réponse = AgenceDTO (201)."
+          }
+        },
+        {
+          "name": "Modifier une agence",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"AutoLoc Tunis Centre\",\n  \"ville\": \"Tunis\",\n  \"adresse\": \"12 av. Habib Bourguiba\",\n  \"telephone\": \"71234567\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/agences/{{idAgence}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["agences", "{{idAgence}}"]
+            }
+          }
+        },
+        {
+          "name": "Supprimer une agence",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/agences/{{idAgence}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["agences", "{{idAgence}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Équipements",
+      "item": [
+        {
+          "name": "Lister les équipements (EquipementDTO)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/equipements", "host": ["{{baseUrl}}"], "path": ["equipements"] }
+          }
+        },
+        {
+          "name": "Consulter un équipement",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/equipements/{{idEquipement}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["equipements", "{{idEquipement}}"]
+            }
+          }
+        },
+        {
+          "name": "Créer un équipement",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"libelle\": \"GPS\"\n}" },
+            "url": { "raw": "{{baseUrl}}/equipements", "host": ["{{baseUrl}}"], "path": ["equipements"] }
+          }
+        },
+        {
+          "name": "Modifier un équipement",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"libelle\": \"GPS intégré\"\n}" },
+            "url": {
+              "raw": "{{baseUrl}}/equipements/{{idEquipement}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["equipements", "{{idEquipement}}"]
+            }
+          }
+        },
+        {
+          "name": "Supprimer un équipement",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/equipements/{{idEquipement}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["equipements", "{{idEquipement}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Véhicules",
+      "item": [
+        {
+          "name": "Lister les véhicules (VehiculeDTO)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/vehicules", "host": ["{{baseUrl}}"], "path": ["vehicules"] },
+            "description": "Réponse : agence = AgenceResumeDTO, equipements = EquipementDTO[], aucune collection reservations."
+          }
+        },
+        {
+          "name": "Consulter un véhicule",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/{{idVehicule}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["vehicules", "{{idVehicule}}"]
+            }
+          }
+        },
+        {
+          "name": "Créer un véhicule",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"TU 9999 TN\",\n  \"marque\": \"Kia\",\n  \"modele\": \"Sportage\",\n  \"categorie\": \"SUV\",\n  \"tarifJournalier\": 170.00,\n  \"statut\": \"DISPONIBLE\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/vehicules", "host": ["{{baseUrl}}"], "path": ["vehicules"] }
+          }
+        },
+        {
+          "name": "Créer un véhicule et l'affecter à une agence",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"TU 4444 TN\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 90.00,\n  \"statut\": \"DISPONIBLE\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/{{idAgence}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["vehicules", "{{idAgence}}"]
+            }
+          }
+        },
+        {
+          "name": "Modifier un véhicule",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"TU 1234 TN\",\n  \"marque\": \"Renault\",\n  \"modele\": \"Clio 5\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 95.00,\n  \"statut\": \"DISPONIBLE\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/{{idVehicule}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["vehicules", "{{idVehicule}}"]
+            }
+          }
+        },
+        {
+          "name": "Affecter un véhicule à une agence",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/{{idVehicule}}/agences/{{idAgence}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["vehicules", "{{idVehicule}}", "agences", "{{idAgence}}"]
+            }
+          }
+        },
+        {
+          "name": "Désaffecter un véhicule d'une agence",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/unassignedAgence/{{idVehicule}}/{{idAgence}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["vehicules", "unassignedAgence", "{{idVehicule}}", "{{idAgence}}"]
+            }
+          }
+        },
+        {
+          "name": "Affecter un équipement à un véhicule",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/{{idVehicule}}/equipements/{{idEquipement}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["vehicules", "{{idVehicule}}", "equipements", "{{idEquipement}}"]
+            }
+          }
+        },
+        {
+          "name": "Désaffecter un équipement d'un véhicule",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/unassignedEquipement/{{idVehicule}}/{{idEquipement}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["vehicules", "unassignedEquipement", "{{idVehicule}}", "{{idEquipement}}"]
+            }
+          }
+        },
+        {
+          "name": "Supprimer un véhicule",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/vehicules/{{idVehicule}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["vehicules", "{{idVehicule}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clients",
+      "item": [
+        {
+          "name": "Lister les clients (ClientDTO, sans numPermis)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/clients", "host": ["{{baseUrl}}"], "path": ["clients"] },
+            "description": "Preuve DTO : la réponse ne contient jamais numPermis."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('numPermis absent des réponses', () => {",
+                  "  const body = pm.response.json();",
+                  "  body.forEach(c => pm.expect(c).to.not.have.property('numPermis'));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consulter un client",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clients/{{idClient}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["clients", "{{idClient}}"]
+            }
+          }
+        },
+        {
+          "name": "Créer un client",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Ben Ali\",\n  \"prenom\": \"Sami\",\n  \"email\": \"sami.benali@example.com\",\n  \"telephone\": \"20123456\",\n  \"numPermis\": \"PERMIS-12345\",\n  \"dateInscription\": \"2026-11-01\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/clients", "host": ["{{baseUrl}}"], "path": ["clients"] },
+            "description": "numPermis est accepté en entrée mais jamais renvoyé dans ClientDTO."
+          }
+        },
+        {
+          "name": "Modifier un client",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Ben Ali\",\n  \"prenom\": \"Sami\",\n  \"email\": \"sami.benali@example.com\",\n  \"telephone\": \"20999999\",\n  \"numPermis\": \"PERMIS-12345\",\n  \"dateInscription\": \"2026-11-01\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/clients/{{idClient}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["clients", "{{idClient}}"]
+            }
+          }
+        },
+        {
+          "name": "Supprimer un client",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clients/{{idClient}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["clients", "{{idClient}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employés",
+      "item": [
+        {
+          "name": "Lister les employés (EmployeDTO)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/employes", "host": ["{{baseUrl}}"], "path": ["employes"] }
+          }
+        },
+        {
+          "name": "Consulter un employé",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/employes/{{idEmploye}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["employes", "{{idEmploye}}"]
+            }
+          }
+        },
+        {
+          "name": "Créer un employé",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Nadia\",\n  \"role\": \"MANAGER\",\n  \"agence\": { \"idAgence\": {{idAgence}} }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/employes", "host": ["{{baseUrl}}"], "path": ["employes"] }
+          }
+        },
+        {
+          "name": "Modifier un employé",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Nadia\",\n  \"role\": \"AGENT\",\n  \"agence\": { \"idAgence\": {{idAgence}} }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/employes/{{idEmploye}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["employes", "{{idEmploye}}"]
+            }
+          }
+        },
+        {
+          "name": "Supprimer un employé",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/employes/{{idEmploye}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["employes", "{{idEmploye}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Réservations",
+      "item": [
+        {
+          "name": "Lister les réservations (ReservationDTO)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/reservations", "host": ["{{baseUrl}}"], "path": ["reservations"] },
+            "description": "Réponse : client = ClientResumeDTO, vehicule = VehiculeResumeDTO, contrat = idContrat (aucune boucle)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('idContrat au lieu de l entite Contrat', () => {",
+                  "  pm.response.json().forEach(r => {",
+                  "    pm.expect(r).to.have.property('idContrat');",
+                  "    pm.expect(r).to.not.have.property('contrat');",
+                  "  });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consulter une réservation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservations/{{idReservation}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["reservations", "{{idReservation}}"]
+            }
+          }
+        },
+        {
+          "name": "Créer une réservation",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2026-12-10\",\n  \"dateFin\": \"2026-12-15\",\n  \"statut\": \"EN_ATTENTE\",\n  \"vehicle\": { \"idVehicule\": {{idVehicule}} },\n  \"client\": { \"idClient\": {{idClient}} }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/reservations", "host": ["{{baseUrl}}"], "path": ["reservations"] }
+          }
+        },
+        {
+          "name": "Modifier une réservation",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2026-12-10\",\n  \"dateFin\": \"2026-12-16\",\n  \"statut\": \"CONFIRMEE\",\n  \"vehicle\": { \"idVehicule\": {{idVehicule}} },\n  \"client\": { \"idClient\": {{idClient}} },\n  \"contrat\": { \"idContrat\": {{idContrat}} }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/reservations/{{idReservation}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["reservations", "{{idReservation}}"]
+            }
+          }
+        },
+        {
+          "name": "Supprimer une réservation",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservations/{{idReservation}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["reservations", "{{idReservation}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contrats",
+      "item": [
+        {
+          "name": "Lister les contrats (ContratDTO)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/contrats", "host": ["{{baseUrl}}"], "path": ["contrats"] },
+            "description": "Réponse : paiements = PaiementDTO[] (avec idContrat), aucune entité Reservation."
+          }
+        },
+        {
+          "name": "Consulter un contrat",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/contrats/{{idContrat}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["contrats", "{{idContrat}}"]
+            }
+          }
+        },
+        {
+          "name": "Créer un contrat avec paiements",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateSignature\": \"2026-12-05\",\n  \"montantTotal\": 450.00,\n  \"valide\": false,\n  \"paiements\": [\n    { \"montant\": 150.00, \"datePaiement\": \"2026-12-05\", \"modePaiement\": \"CARTE\" },\n    { \"montant\": 100.00, \"datePaiement\": \"2026-12-06\", \"modePaiement\": \"ESPECE\" }\n  ]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/contrats", "host": ["{{baseUrl}}"], "path": ["contrats"] }
+          }
+        },
+        {
+          "name": "Modifier un contrat",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateSignature\": \"2026-12-05\",\n  \"montantTotal\": 450.00,\n  \"valide\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/contrats/{{idContrat}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["contrats", "{{idContrat}}"]
+            }
+          }
+        },
+        {
+          "name": "Supprimer un contrat",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/contrats/{{idContrat}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["contrats", "{{idContrat}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Paiements (lecture seule)",
+      "item": [
+        {
+          "name": "Lister les paiements (PaiementDTO)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/paiements", "host": ["{{baseUrl}}"], "path": ["paiements"] },
+            "description": "Réponse : idContrat uniquement, pas d'entité Contrat."
+          }
+        },
+        {
+          "name": "Consulter un paiement",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/paiements/7",
+              "host": ["{{baseUrl}}"],
+              "path": ["paiements", "7"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Maintenances",
+      "item": [
+        {
+          "name": "Lister les maintenances (MaintenanceDTO)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/maintenances", "host": ["{{baseUrl}}"], "path": ["maintenances"] }
+          }
+        },
+        {
+          "name": "Consulter une maintenance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/maintenances/{{idMaintenance}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["maintenances", "{{idMaintenance}}"]
+            }
+          }
+        },
+        {
+          "name": "Créer une maintenance",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2026-12-20\",\n  \"dateFin\": \"2026-12-21\",\n  \"description\": \"Vidange\",\n  \"vehicule\": { \"idVehicule\": {{idVehicule}} }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/maintenances", "host": ["{{baseUrl}}"], "path": ["maintenances"] }
+          }
+        },
+        {
+          "name": "Modifier une maintenance",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2026-12-20\",\n  \"dateFin\": \"2026-12-22\",\n  \"description\": \"Vidange + filtres\",\n  \"vehicule\": { \"idVehicule\": {{idVehicule}} }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/maintenances/{{idMaintenance}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["maintenances", "{{idMaintenance}}"]
+            }
+          }
+        },
+        {
+          "name": "Supprimer une maintenance",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/maintenances/{{idMaintenance}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["maintenances", "{{idMaintenance}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

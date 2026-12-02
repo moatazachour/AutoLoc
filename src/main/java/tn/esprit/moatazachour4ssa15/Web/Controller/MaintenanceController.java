@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.moatazachour4ssa15.Domain.Maintenance;
 import tn.esprit.moatazachour4ssa15.Services.IMaintenanceService;
+import tn.esprit.moatazachour4ssa15.Web.DTO.MaintenanceDTO;
+import tn.esprit.moatazachour4ssa15.Web.Mapper.MaintenanceMapper;
 
 import java.util.List;
 
@@ -19,14 +21,15 @@ import java.util.List;
 @RequiredArgsConstructor
 public class MaintenanceController {
     private final IMaintenanceService maintenanceService;
+    private final MaintenanceMapper maintenanceMapper;
 
     @Operation(summary = "Lister les maintenances")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Liste des maintenances")
     })
     @GetMapping
-    public List<Maintenance> findAll() {
-        return maintenanceService.getAll();
+    public List<MaintenanceDTO> findAll() {
+        return maintenanceMapper.toDtoList(maintenanceService.getAll());
     }
 
     @Operation(summary = "Consulter une maintenance")
@@ -35,9 +38,9 @@ public class MaintenanceController {
             @ApiResponse(responseCode = "404", description = "Maintenance introuvable")
     })
     @GetMapping("/{id}")
-    public Maintenance findById(
+    public MaintenanceDTO findById(
             @Parameter(description = "Identifiant de la maintenance") @PathVariable Long id) {
-        return maintenanceService.getById(id);
+        return maintenanceMapper.toDto(maintenanceService.getById(id));
     }
 
     @Operation(summary = "Créer une maintenance")
@@ -47,8 +50,8 @@ public class MaintenanceController {
     })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Maintenance create(@RequestBody Maintenance maintenance) {
-        return maintenanceService.create(maintenance);
+    public MaintenanceDTO create(@RequestBody Maintenance maintenance) {
+        return maintenanceMapper.toDto(maintenanceService.create(maintenance));
     }
 
     @Operation(summary = "Modifier une maintenance")
@@ -58,11 +61,11 @@ public class MaintenanceController {
             @ApiResponse(responseCode = "400", description = "Données invalides")
     })
     @PutMapping("/{id}")
-    public Maintenance update(
+    public MaintenanceDTO update(
             @Parameter(description = "Identifiant de la maintenance") @PathVariable Long id,
             @RequestBody Maintenance maintenance) {
         maintenance.setIdMaintenance(id);
-        return maintenanceService.update(maintenance);
+        return maintenanceMapper.toDto(maintenanceService.update(maintenance));
     }
 
     @Operation(summary = "Supprimer une maintenance")

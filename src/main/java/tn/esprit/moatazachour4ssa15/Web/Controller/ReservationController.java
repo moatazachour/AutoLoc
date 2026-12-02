@@ -10,6 +10,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.moatazachour4ssa15.Domain.Reservation;
 import tn.esprit.moatazachour4ssa15.Services.IReservationService;
+import tn.esprit.moatazachour4ssa15.Web.DTO.ReservationDTO;
+import tn.esprit.moatazachour4ssa15.Web.Mapper.ReservationMapper;
 
 import java.util.List;
 
@@ -19,14 +21,15 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ReservationController {
     private final IReservationService reservationService;
+    private final ReservationMapper reservationMapper;
 
     @Operation(summary = "Lister les réservations")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Liste des réservations")
     })
     @GetMapping
-    public List<Reservation> findAll() {
-        return reservationService.getAll();
+    public List<ReservationDTO> findAll() {
+        return reservationMapper.toDtoList(reservationService.getAll());
     }
 
     @Operation(summary = "Consulter une réservation")
@@ -35,9 +38,9 @@ public class ReservationController {
             @ApiResponse(responseCode = "404", description = "Réservation introuvable")
     })
     @GetMapping("/{id}")
-    public Reservation findById(
+    public ReservationDTO findById(
             @Parameter(description = "Identifiant de la réservation") @PathVariable Long id) {
-        return reservationService.getById(id);
+        return reservationMapper.toDto(reservationService.getById(id));
     }
 
     @Operation(summary = "Créer une réservation")
@@ -47,8 +50,8 @@ public class ReservationController {
     })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Reservation create(@RequestBody Reservation reservation) {
-        return reservationService.create(reservation);
+    public ReservationDTO create(@RequestBody Reservation reservation) {
+        return reservationMapper.toDto(reservationService.create(reservation));
     }
 
     @Operation(summary = "Modifier une réservation")
@@ -58,11 +61,11 @@ public class ReservationController {
             @ApiResponse(responseCode = "400", description = "Données invalides")
     })
     @PutMapping("/{id}")
-    public Reservation update(
+    public ReservationDTO update(
             @Parameter(description = "Identifiant de la réservation") @PathVariable Long id,
             @RequestBody Reservation reservation) {
         reservation.setIdReservation(id);
-        return reservationService.update(reservation);
+        return reservationMapper.toDto(reservationService.update(reservation));
     }
 
     @Operation(summary = "Supprimer une réservation")
