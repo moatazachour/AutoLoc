@@ -74,6 +74,11 @@ public class VehiculeService implements IVehiculeService {
     }
 
     @Override
+    public List<VehiculeResponseDTO> rechercheParCategorieEtNomAgence(CategorieVehicule category, String nomAgence) {
+        return vehiculeMapper.toResponseDtoList(vehiculeRepository.rechercheParCategorieEtNomAgence(category, nomAgence));
+    }
+
+    @Override
     public VehiculeResponseDTO assignVehiculeToAgence(Long idVehicule, Long idAgence) {
         Vehicule vehicule = findEntity(idVehicule);
         //Affectation Agence a Vehicule

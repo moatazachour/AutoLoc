@@ -19,6 +19,8 @@ public interface IVehiculeService {
 
     List<VehiculeResponseDTO> getAll();
 
+    List<VehiculeResponseDTO> rechercheParCategorieEtNomAgence(CategorieVehicule category, String nomAgence);
+
     VehiculeResponseDTO assignVehiculeToAgence(Long idVehicule, Long idAgence);
 
     VehiculeResponseDTO unassignedAgence(Long idVehicule, Long idAgence);

@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.moatazachour4ssa15.Domain.CategorieVehicule;
 import tn.esprit.moatazachour4ssa15.Services.IVehiculeService;
 import tn.esprit.moatazachour4ssa15.Web.DTO.VehiculeRequestDTO;
 import tn.esprit.moatazachour4ssa15.Web.DTO.VehiculeResponseDTO;
@@ -28,6 +29,18 @@ public class VehiculeController {
     @GetMapping
     public List<VehiculeResponseDTO> findAll() {
         return vehiculeService.getAll();
+    }
+
+    @Operation(summary = "Lister les véhicules par category et nom agence")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Lister les véhicules par category et nom agence")
+    })
+    @GetMapping("/{category}/{nomAgence}")
+    public List<VehiculeResponseDTO> findByCategoryAndNomAgence(
+            @Parameter(description = "Category du véhicule") @PathVariable CategorieVehicule category,
+            @Parameter(description = "Nom agence") @PathVariable String nomAgence
+    ) {
+        return vehiculeService.rechercheParCategorieEtNomAgence(category, nomAgence);
     }
 
     @Operation(summary = "Consulter un véhicule")
