@@ -1,13 +1,14 @@
 package tn.esprit.moatazachour4ssa15.Services;
 
-import tn.esprit.moatazachour4ssa15.Domain.Maintenance;
+import tn.esprit.moatazachour4ssa15.Web.DTO.MaintenanceRequestDTO;
+import tn.esprit.moatazachour4ssa15.Web.DTO.MaintenanceResponseDTO;
 
 import java.util.List;
 
 public interface IMaintenanceService {
-    Maintenance create(Maintenance Maintenance);
-    Maintenance getById(Long id);
-    Maintenance update(Maintenance Maintenance);
+    MaintenanceResponseDTO create(MaintenanceRequestDTO request);
+    MaintenanceResponseDTO getById(Long id);
+    MaintenanceResponseDTO update(Long id, MaintenanceRequestDTO request);
     void delete(Long id);
-    List<Maintenance> getAll();
+    List<MaintenanceResponseDTO> getAll();
 }

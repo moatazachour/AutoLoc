@@ -4,13 +4,17 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import tn.esprit.moatazachour4ssa15.Domain.RoleEmploye;
 
+/**
+ * Représentation renvoyée par l'API d'un Employé.
+ * L'agence est exposée sous forme résumée.
+ */
 @Getter
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class EmployeDTO {
+public class EmployeResponseDTO {
     Long idEmploye;
     String nom;
     String prenom;

@@ -1,13 +1,14 @@
 package tn.esprit.moatazachour4ssa15.Services;
 
-import tn.esprit.moatazachour4ssa15.Domain.Equipement;
+import tn.esprit.moatazachour4ssa15.Web.DTO.EquipementRequestDTO;
+import tn.esprit.moatazachour4ssa15.Web.DTO.EquipementResponseDTO;
 
 import java.util.List;
 
 public interface IEquipementService {
-    Equipement create(Equipement Equipement);
-    Equipement getById(Long id);
-    Equipement update(Equipement Equipement);
+    EquipementResponseDTO create(EquipementRequestDTO request);
+    EquipementResponseDTO getById(Long id);
+    EquipementResponseDTO update(Long id, EquipementRequestDTO request);
     void delete(Long id);
-    List<Equipement> getAll();
+    List<EquipementResponseDTO> getAll();
 }

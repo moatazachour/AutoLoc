@@ -8,10 +8,9 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.moatazachour4ssa15.Domain.Reservation;
 import tn.esprit.moatazachour4ssa15.Services.IReservationService;
-import tn.esprit.moatazachour4ssa15.Web.DTO.ReservationDTO;
-import tn.esprit.moatazachour4ssa15.Web.Mapper.ReservationMapper;
+import tn.esprit.moatazachour4ssa15.Web.DTO.ReservationRequestDTO;
+import tn.esprit.moatazachour4ssa15.Web.DTO.ReservationResponseDTO;
 
 import java.util.List;
 
@@ -21,15 +20,14 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ReservationController {
     private final IReservationService reservationService;
-    private final ReservationMapper reservationMapper;
 
     @Operation(summary = "Lister les réservations")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Liste des réservations")
     })
     @GetMapping
-    public List<ReservationDTO> findAll() {
-        return reservationMapper.toDtoList(reservationService.getAll());
+    public List<ReservationResponseDTO> findAll() {
+        return reservationService.getAll();
     }
 
     @Operation(summary = "Consulter une réservation")
@@ -38,9 +36,9 @@ public class ReservationController {
             @ApiResponse(responseCode = "404", description = "Réservation introuvable")
     })
     @GetMapping("/{id}")
-    public ReservationDTO findById(
+    public ReservationResponseDTO findById(
             @Parameter(description = "Identifiant de la réservation") @PathVariable Long id) {
-        return reservationMapper.toDto(reservationService.getById(id));
+        return reservationService.getById(id);
     }
 
     @Operation(summary = "Créer une réservation")
@@ -50,8 +48,8 @@ public class ReservationController {
     })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ReservationDTO create(@RequestBody Reservation reservation) {
-        return reservationMapper.toDto(reservationService.create(reservation));
+    public ReservationResponseDTO create(@RequestBody ReservationRequestDTO request) {
+        return reservationService.create(request);
     }
 
     @Operation(summary = "Modifier une réservation")
@@ -61,11 +59,10 @@ public class ReservationController {
             @ApiResponse(responseCode = "400", description = "Données invalides")
     })
     @PutMapping("/{id}")
-    public ReservationDTO update(
+    public ReservationResponseDTO update(
             @Parameter(description = "Identifiant de la réservation") @PathVariable Long id,
-            @RequestBody Reservation reservation) {
-        reservation.setIdReservation(id);
-        return reservationMapper.toDto(reservationService.update(reservation));
+            @RequestBody ReservationRequestDTO request) {
+        return reservationService.update(id, request);
     }
 
     @Operation(summary = "Supprimer une réservation")

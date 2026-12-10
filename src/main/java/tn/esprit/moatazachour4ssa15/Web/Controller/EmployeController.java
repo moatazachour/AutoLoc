@@ -8,10 +8,9 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.moatazachour4ssa15.Domain.Employee;
 import tn.esprit.moatazachour4ssa15.Services.IEmployeeService;
-import tn.esprit.moatazachour4ssa15.Web.DTO.EmployeDTO;
-import tn.esprit.moatazachour4ssa15.Web.Mapper.EmployeMapper;
+import tn.esprit.moatazachour4ssa15.Web.DTO.EmployeRequestDTO;
+import tn.esprit.moatazachour4ssa15.Web.DTO.EmployeResponseDTO;
 
 import java.util.List;
 
@@ -21,15 +20,14 @@ import java.util.List;
 @RequiredArgsConstructor
 public class EmployeController {
     private final IEmployeeService employeeService;
-    private final EmployeMapper employeMapper;
 
     @Operation(summary = "Lister les employés")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Liste des employés")
     })
     @GetMapping
-    public List<EmployeDTO> findAll() {
-        return employeMapper.toDtoList(employeeService.getAll());
+    public List<EmployeResponseDTO> findAll() {
+        return employeeService.getAll();
     }
 
     @Operation(summary = "Consulter un employé")
@@ -38,9 +36,9 @@ public class EmployeController {
             @ApiResponse(responseCode = "404", description = "Employé introuvable")
     })
     @GetMapping("/{id}")
-    public EmployeDTO findById(
+    public EmployeResponseDTO findById(
             @Parameter(description = "Identifiant de l'employé") @PathVariable Long id) {
-        return employeMapper.toDto(employeeService.getById(id));
+        return employeeService.getById(id);
     }
 
     @Operation(summary = "Créer un employé")
@@ -50,8 +48,8 @@ public class EmployeController {
     })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public EmployeDTO create(@RequestBody Employee employee) {
-        return employeMapper.toDto(employeeService.create(employee));
+    public EmployeResponseDTO create(@RequestBody EmployeRequestDTO request) {
+        return employeeService.create(request);
     }
 
     @Operation(summary = "Modifier un employé")
@@ -61,11 +59,10 @@ public class EmployeController {
             @ApiResponse(responseCode = "400", description = "Données invalides")
     })
     @PutMapping("/{id}")
-    public EmployeDTO update(
+    public EmployeResponseDTO update(
             @Parameter(description = "Identifiant de l'employé") @PathVariable Long id,
-            @RequestBody Employee employee) {
-        employee.setIdEmploye(id);
-        return employeMapper.toDto(employeeService.update(employee));
+            @RequestBody EmployeRequestDTO request) {
+        return employeeService.update(id, request);
     }
 
     @Operation(summary = "Supprimer un employé")

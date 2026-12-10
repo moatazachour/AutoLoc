@@ -1,13 +1,14 @@
 package tn.esprit.moatazachour4ssa15.Services;
 
-import tn.esprit.moatazachour4ssa15.Domain.Paiement;
+import tn.esprit.moatazachour4ssa15.Web.DTO.PaiementRequestDTO;
+import tn.esprit.moatazachour4ssa15.Web.DTO.PaiementResponseDTO;
 
 import java.util.List;
 
 public interface IPaiementService {
-    Paiement create(Paiement Paiement);
-    Paiement getById(Long id);
-    Paiement update(Paiement Paiement);
+    PaiementResponseDTO create(PaiementRequestDTO request);
+    PaiementResponseDTO getById(Long id);
+    PaiementResponseDTO update(Long id, PaiementRequestDTO request);
     void delete(Long id);
-    List<Paiement> getAll();
+    List<PaiementResponseDTO> getAll();
 }

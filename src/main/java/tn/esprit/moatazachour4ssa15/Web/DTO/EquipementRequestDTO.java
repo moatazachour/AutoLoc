@@ -4,8 +4,10 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 /**
- * Version exposée par l'API d'un Equipement.
- * La liste {@code vehicules} (ManyToMany) n'est pas exposée.
+ * Corps de requête (POST / PUT) d'un équipement.
+ * <p>
+ * La liste {@code vehicules} (ManyToMany) reste côté serveur : les affectations
+ * passent par les endpoints dédiés du véhicule.
  */
 @Getter
 @Setter
@@ -13,7 +15,6 @@ import lombok.experimental.FieldDefaults;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class EquipementDTO {
-    Long idEquipement;
+public class EquipementRequestDTO {
     String libelle;
 }

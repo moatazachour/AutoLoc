@@ -8,10 +8,9 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.moatazachour4ssa15.Domain.Vehicule;
 import tn.esprit.moatazachour4ssa15.Services.IVehiculeService;
-import tn.esprit.moatazachour4ssa15.Web.DTO.VehiculeDTO;
-import tn.esprit.moatazachour4ssa15.Web.Mapper.VehiculeMapper;
+import tn.esprit.moatazachour4ssa15.Web.DTO.VehiculeRequestDTO;
+import tn.esprit.moatazachour4ssa15.Web.DTO.VehiculeResponseDTO;
 
 import java.util.List;
 
@@ -21,15 +20,14 @@ import java.util.List;
 @RequiredArgsConstructor
 public class VehiculeController {
     private final IVehiculeService vehiculeService;
-    private final VehiculeMapper vehiculeMapper;
 
     @Operation(summary = "Lister les véhicules")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Liste des véhicules")
     })
     @GetMapping
-    public List<VehiculeDTO> findAll() {
-        return vehiculeMapper.toDtoList(vehiculeService.getAll());
+    public List<VehiculeResponseDTO> findAll() {
+        return vehiculeService.getAll();
     }
 
     @Operation(summary = "Consulter un véhicule")
@@ -38,9 +36,9 @@ public class VehiculeController {
             @ApiResponse(responseCode = "404", description = "Véhicule introuvable")
     })
     @GetMapping("/{id}")
-    public VehiculeDTO findById(
+    public VehiculeResponseDTO findById(
             @Parameter(description = "Identifiant du véhicule") @PathVariable Long id) {
-        return vehiculeMapper.toDto(vehiculeService.getById(id));
+        return vehiculeService.getById(id);
     }
 
     @Operation(summary = "Créer un véhicule")
@@ -50,8 +48,8 @@ public class VehiculeController {
     })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public VehiculeDTO create(@RequestBody Vehicule vehicule) {
-        return vehiculeMapper.toDto(vehiculeService.create(vehicule));
+    public VehiculeResponseDTO create(@RequestBody VehiculeRequestDTO request) {
+        return vehiculeService.create(request);
     }
 
     @Operation(summary = "Modifier un véhicule")
@@ -61,11 +59,10 @@ public class VehiculeController {
             @ApiResponse(responseCode = "400", description = "Données invalides")
     })
     @PutMapping("/{id}")
-    public VehiculeDTO update(
+    public VehiculeResponseDTO update(
             @Parameter(description = "Identifiant du véhicule") @PathVariable Long id,
-            @RequestBody Vehicule vehicule) {
-        vehicule.setIdVehicule(id);
-        return vehiculeMapper.toDto(vehiculeService.update(vehicule));
+            @RequestBody VehiculeRequestDTO request) {
+        return vehiculeService.update(id, request);
     }
 
     @Operation(summary = "Supprimer un véhicule")
@@ -86,8 +83,8 @@ public class VehiculeController {
             @ApiResponse(responseCode = "404", description = "Véhicule ou agence introuvable")
     })
     @PutMapping("/{idVehicule}/agences/{idAgence}")
-    public VehiculeDTO assignVehiculeToAgence(@PathVariable Long idVehicule, @PathVariable Long idAgence) {
-        return vehiculeMapper.toDto(vehiculeService.assignVehiculeToAgence(idVehicule, idAgence));
+    public VehiculeResponseDTO assignVehiculeToAgence(@PathVariable Long idVehicule, @PathVariable Long idAgence) {
+        return vehiculeService.assignVehiculeToAgence(idVehicule, idAgence);
     }
 
     @Operation(summary = "Désaffecter un véhicule d'une agence")
@@ -96,8 +93,8 @@ public class VehiculeController {
             @ApiResponse(responseCode = "404", description = "Véhicule introuvable")
     })
     @PutMapping("/unassignedAgence/{idVehicule}/{idAgence}")
-    public VehiculeDTO unassignVehiculeFromAgence(@PathVariable Long idVehicule, @PathVariable Long idAgence) {
-        return vehiculeMapper.toDto(vehiculeService.unassignedAgence(idVehicule, idAgence));
+    public VehiculeResponseDTO unassignVehiculeFromAgence(@PathVariable Long idVehicule, @PathVariable Long idAgence) {
+        return vehiculeService.unassignedAgence(idVehicule, idAgence);
     }
 
     @Operation(summary = "Affecter un équipement à un véhicule")
@@ -106,8 +103,8 @@ public class VehiculeController {
             @ApiResponse(responseCode = "404", description = "Véhicule ou équipement introuvable")
     })
     @PutMapping("/{idVehicule}/equipements/{idEquipement}")
-    public VehiculeDTO assignedToEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
-        return vehiculeMapper.toDto(vehiculeService.assignedToEquipement(idVehicule, idEquipement));
+    public VehiculeResponseDTO assignedToEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
+        return vehiculeService.assignedToEquipement(idVehicule, idEquipement);
     }
 
     @Operation(summary = "Désaffecter un équipement d'un véhicule")
@@ -116,9 +113,9 @@ public class VehiculeController {
             @ApiResponse(responseCode = "404", description = "Véhicule ou équipement introuvable")
     })
     @DeleteMapping("/unassignedEquipement/{idVehicule}/{idEquipement}")
-    public VehiculeDTO unassignedEquipement(@PathVariable Long idVehicule,
-                                            @PathVariable Long idEquipement) {
-        return vehiculeMapper.toDto(vehiculeService.unassignedEquipement(idVehicule, idEquipement));
+    public VehiculeResponseDTO unassignedEquipement(@PathVariable Long idVehicule,
+                                                    @PathVariable Long idEquipement) {
+        return vehiculeService.unassignedEquipement(idVehicule, idEquipement);
     }
 
     @Operation(summary = "Créer un véhicule et l'affecter à une agence")
@@ -128,7 +125,8 @@ public class VehiculeController {
             @ApiResponse(responseCode = "400", description = "Données du véhicule invalides")
     })
     @PostMapping("/{idAgence}")
-    public VehiculeDTO addVehiculeWithEquipementAndAssignToAgence(@RequestBody Vehicule vehicule, @PathVariable Long idAgence) {
-        return vehiculeMapper.toDto(vehiculeService.addVehiculeWithEquipementAndAssignToAgence(vehicule, idAgence));
+    public VehiculeResponseDTO addVehiculeWithEquipementAndAssignToAgence(
+            @RequestBody VehiculeRequestDTO request, @PathVariable Long idAgence) {
+        return vehiculeService.addVehiculeWithEquipementAndAssignToAgence(request, idAgence);
     }
 }

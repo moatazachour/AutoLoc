@@ -8,13 +8,18 @@ import tn.esprit.moatazachour4ssa15.Domain.StatutVehicule;
 import java.math.BigDecimal;
 import java.util.List;
 
+/**
+ * Représentation renvoyée par l'API d'un Véhicule.
+ * L'agence est exposée sous forme résumée et les équipements sous forme de liste
+ * résumée ; les réservations ne sont pas exposées.
+ */
 @Getter
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class VehiculeDTO {
+public class VehiculeResponseDTO {
     Long idVehicule;
     String immatriculation;
     String marque;
@@ -23,5 +28,5 @@ public class VehiculeDTO {
     BigDecimal tarifJournalier;
     StatutVehicule statut;
     AgenceResumeDTO agence;
-    List<EquipementDTO> equipements;
+    List<EquipementResponseDTO> equipements;
 }

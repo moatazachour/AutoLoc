@@ -6,6 +6,9 @@ import tn.esprit.moatazachour4ssa15.Domain.Equipement;
 import tn.esprit.moatazachour4ssa15.Exception.ResourceNotFoundException;
 import tn.esprit.moatazachour4ssa15.Repositories.IEquipementRepository;
 import tn.esprit.moatazachour4ssa15.Services.IEquipementService;
+import tn.esprit.moatazachour4ssa15.Web.DTO.EquipementRequestDTO;
+import tn.esprit.moatazachour4ssa15.Web.DTO.EquipementResponseDTO;
+import tn.esprit.moatazachour4ssa15.Web.Mapper.EquipementMapper;
 
 import java.util.List;
 
@@ -14,39 +17,47 @@ import java.util.List;
 public class EquipementService implements IEquipementService {
 
     private final IEquipementRepository equipementRepository;
+    private final EquipementMapper equipementMapper;
 
     @Override
-    public Equipement create(Equipement Equipement) {
-        validate(Equipement);
-        return equipementRepository.save(Equipement);
+    public EquipementResponseDTO create(EquipementRequestDTO request) {
+        validate(request);
+        Equipement equipement = equipementMapper.toEntity(request);
+        return equipementMapper.toResponseDto(equipementRepository.save(equipement));
     }
 
     @Override
-    public Equipement getById(Long id) {
-
-        return equipementRepository.findById(id).orElseThrow(() ->
-                new ResourceNotFoundException("Equipement", id));
+    public EquipementResponseDTO getById(Long id) {
+        return equipementMapper.toResponseDto(findEntity(id));
     }
 
     @Override
-    public Equipement update(Equipement Equipement) {
-        getById(Equipement.getIdEquipement());
-        validate(Equipement);
-        return equipementRepository.save(Equipement);
+    public EquipementResponseDTO update(Long id, EquipementRequestDTO request) {
+        Equipement equipement = findEntity(id);
+        validate(request);
+
+        equipement.setLibelle(request.getLibelle());
+
+        return equipementMapper.toResponseDto(equipementRepository.save(equipement));
     }
 
     @Override
     public void delete(Long id) {
-        equipementRepository.delete(getById(id));
+        equipementRepository.delete(findEntity(id));
     }
 
     @Override
-    public List<Equipement> getAll() {
-        return equipementRepository.findAll();
+    public List<EquipementResponseDTO> getAll() {
+        return equipementMapper.toResponseDtoList(equipementRepository.findAll());
     }
 
-    private void validate(Equipement equipement) {
-        if (equipement.getLibelle() == null || equipement.getLibelle().isBlank()) {
+    private Equipement findEntity(Long id) {
+        return equipementRepository.findById(id).orElseThrow(() ->
+                new ResourceNotFoundException("Equipement", id));
+    }
+
+    private void validate(EquipementRequestDTO request) {
+        if (request.getLibelle() == null || request.getLibelle().isBlank()) {
             throw new IllegalArgumentException("Le libellé de l'équipement est obligatoire");
         }
     }

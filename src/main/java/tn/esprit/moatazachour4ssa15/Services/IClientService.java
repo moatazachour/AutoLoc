@@ -1,14 +1,14 @@
 package tn.esprit.moatazachour4ssa15.Services;
 
-import tn.esprit.moatazachour4ssa15.Domain.Agence;
-import tn.esprit.moatazachour4ssa15.Domain.Client;
+import tn.esprit.moatazachour4ssa15.Web.DTO.ClientRequestDTO;
+import tn.esprit.moatazachour4ssa15.Web.DTO.ClientResponseDTO;
 
 import java.util.List;
 
 public interface IClientService {
-    Client create(Client client);
-    Client getById(Long id);
-    Client update(Client client);
+    ClientResponseDTO create(ClientRequestDTO request);
+    ClientResponseDTO getById(Long id);
+    ClientResponseDTO update(Long id, ClientRequestDTO request);
     void delete(Long id);
-    List<Client> getAll();
+    List<ClientResponseDTO> getAll();
 }

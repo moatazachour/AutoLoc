@@ -11,8 +11,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.moatazachour4ssa15.Services.IPaiementService;
-import tn.esprit.moatazachour4ssa15.Web.DTO.PaiementDTO;
-import tn.esprit.moatazachour4ssa15.Web.Mapper.PaiementMapper;
+import tn.esprit.moatazachour4ssa15.Web.DTO.PaiementResponseDTO;
 
 import java.util.List;
 
@@ -22,15 +21,14 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PaiementController {
     private final IPaiementService paiementService;
-    private final PaiementMapper paiementMapper;
 
     @Operation(summary = "Lister les paiements")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Liste des paiements")
     })
     @GetMapping
-    public List<PaiementDTO> findAll() {
-        return paiementMapper.toDtoList(paiementService.getAll());
+    public List<PaiementResponseDTO> findAll() {
+        return paiementService.getAll();
     }
 
     @Operation(summary = "Consulter un paiement")
@@ -39,8 +37,8 @@ public class PaiementController {
             @ApiResponse(responseCode = "404", description = "Paiement introuvable")
     })
     @GetMapping("/{id}")
-    public PaiementDTO findById(
+    public PaiementResponseDTO findById(
             @Parameter(description = "Identifiant du paiement") @PathVariable Long id) {
-        return paiementMapper.toDto(paiementService.getById(id));
+        return paiementService.getById(id);
     }
 }

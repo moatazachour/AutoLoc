@@ -8,10 +8,9 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import tn.esprit.moatazachour4ssa15.Domain.Client;
 import tn.esprit.moatazachour4ssa15.Services.IClientService;
-import tn.esprit.moatazachour4ssa15.Web.DTO.ClientDTO;
-import tn.esprit.moatazachour4ssa15.Web.Mapper.ClientMapper;
+import tn.esprit.moatazachour4ssa15.Web.DTO.ClientRequestDTO;
+import tn.esprit.moatazachour4ssa15.Web.DTO.ClientResponseDTO;
 
 import java.util.List;
 
@@ -21,15 +20,14 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ClientController {
     private final IClientService clientService;
-    private final ClientMapper clientMapper;
 
     @Operation(summary = "Lister les clients")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Liste des clients")
     })
     @GetMapping
-    public List<ClientDTO> findAll() {
-        return clientMapper.toDtoList(clientService.getAll());
+    public List<ClientResponseDTO> findAll() {
+        return clientService.getAll();
     }
 
     @Operation(summary = "Consulter un client")
@@ -38,9 +36,9 @@ public class ClientController {
             @ApiResponse(responseCode = "404", description = "Client introuvable")
     })
     @GetMapping("/{id}")
-    public ClientDTO findById(
+    public ClientResponseDTO findById(
             @Parameter(description = "Identifiant du client") @PathVariable Long id) {
-        return clientMapper.toDto(clientService.getById(id));
+        return clientService.getById(id);
     }
 
     @Operation(summary = "Créer un client")
@@ -50,8 +48,8 @@ public class ClientController {
     })
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ClientDTO create(@RequestBody Client client) {
-        return clientMapper.toDto(clientService.create(client));
+    public ClientResponseDTO create(@RequestBody ClientRequestDTO request) {
+        return clientService.create(request);
     }
 
     @Operation(summary = "Modifier un client")
@@ -61,11 +59,10 @@ public class ClientController {
             @ApiResponse(responseCode = "400", description = "Données invalides")
     })
     @PutMapping("/{id}")
-    public ClientDTO update(
+    public ClientResponseDTO update(
             @Parameter(description = "Identifiant du client") @PathVariable Long id,
-            @RequestBody Client client) {
-        client.setIdClient(id);
-        return clientMapper.toDto(clientService.update(client));
+            @RequestBody ClientRequestDTO request) {
+        return clientService.update(id, request);
     }
 
     @Operation(summary = "Supprimer un client")

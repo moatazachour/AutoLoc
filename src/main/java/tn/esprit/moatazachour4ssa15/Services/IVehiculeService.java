@@ -1,27 +1,38 @@
 package tn.esprit.moatazachour4ssa15.Services;
 
+import tn.esprit.moatazachour4ssa15.Domain.CategorieVehicule;
 import tn.esprit.moatazachour4ssa15.Domain.Vehicule;
+import tn.esprit.moatazachour4ssa15.Web.DTO.VehiculeRequestDTO;
+import tn.esprit.moatazachour4ssa15.Web.DTO.VehiculeResponseDTO;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface IVehiculeService {
-    Vehicule create(Vehicule vehicule);
+    VehiculeResponseDTO create(VehiculeRequestDTO request);
 
-    Vehicule getById(Long id);
+    VehiculeResponseDTO getById(Long id);
 
-    Vehicule update(Vehicule vehicule);
+    VehiculeResponseDTO update(Long id, VehiculeRequestDTO request);
 
     void delete(Long id);
 
-    List<Vehicule> getAll();
+    List<VehiculeResponseDTO> getAll();
 
-    Vehicule assignVehiculeToAgence(Long idVehicule, Long idAgence);
+    VehiculeResponseDTO assignVehiculeToAgence(Long idVehicule, Long idAgence);
 
-    Vehicule unassignedAgence(Long idVehicule, Long idAgence);
+    VehiculeResponseDTO unassignedAgence(Long idVehicule, Long idAgence);
 
-    Vehicule assignedToEquipement(Long idVehicule, Long idEquipement);
+    VehiculeResponseDTO assignedToEquipement(Long idVehicule, Long idEquipement);
 
-    Vehicule unassignedEquipement(Long idVehicule, Long idEquipement);
+    VehiculeResponseDTO unassignedEquipement(Long idVehicule, Long idEquipement);
 
-    Vehicule addVehiculeWithEquipementAndAssignToAgence(Vehicule vehicule, Long idAgence);
+    VehiculeResponseDTO addVehiculeWithEquipementAndAssignToAgence(VehiculeRequestDTO request, Long idAgence);
+
+    List<VehiculeResponseDTO> getByCategory(CategorieVehicule category);
+
+    List<VehiculeResponseDTO> getByCategoryAndTarifJournalierBetween(CategorieVehicule category, BigDecimal min, BigDecimal max);
+
+    List<VehiculeResponseDTO> getByCategoryAndNomAgence(CategorieVehicule category, String nomAgence);
+
 }
