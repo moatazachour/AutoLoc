@@ -26,6 +26,4 @@ public interface IVehiculeRepository extends JpaRepository<Vehicule, Long> {
     // afficherListeDesVehiculesReserveeParUnClientAPartir
     @Query("SELECT v FROM Vehicule  v JOIN v.reservations res WHERE res.client.email = :email")
     List<Vehicule> getVehiculeWithEmailClient(@Param("email") String email);
-
-
 }

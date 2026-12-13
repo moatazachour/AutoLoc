@@ -43,6 +43,17 @@ public class VehiculeController {
         return vehiculeService.rechercheParCategorieEtNomAgence(category, nomAgence);
     }
 
+    @Operation(summary = "Lister les véhicules par l'email du client")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Lister les véhicules par l'email du client")
+    })
+    @GetMapping("/email/{email}")
+    public List<VehiculeResponseDTO> findByClientId(
+            @Parameter(description = "Email du client") @PathVariable String email
+    ) {
+        return vehiculeService.getVehiculeWithEmailClient(email);
+    }
+
     @Operation(summary = "Consulter un véhicule")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Véhicule trouvé"),

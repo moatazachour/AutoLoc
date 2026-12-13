@@ -1,6 +1,8 @@
 package tn.esprit.moatazachour4ssa15.Services.Impls;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import tn.esprit.moatazachour4ssa15.Domain.*;
 import tn.esprit.moatazachour4ssa15.Exception.ResourceNotFoundException;
@@ -15,6 +17,7 @@ import tn.esprit.moatazachour4ssa15.Web.Mapper.VehiculeMapper;
 import java.math.BigDecimal;
 import java.util.List;
 
+@Slf4j
 @RequiredArgsConstructor
 @Service
 public class VehiculeService implements IVehiculeService {
@@ -138,7 +141,19 @@ public class VehiculeService implements IVehiculeService {
 
     @Override
     public List<VehiculeResponseDTO> getByCategoryAndNomAgence(CategorieVehicule category, String nomAgence) {
-        return List.of();
+        return vehiculeMapper
+                .toResponseDtoList(vehiculeRepository.rechercheParCategorieEtNomAgence(category, nomAgence));
+    }
+
+    @Override
+    public List<VehiculeResponseDTO> getVehiculeWithEmailClient(String email) {
+        return vehiculeMapper
+                .toResponseDtoList(vehiculeRepository.getVehiculeWithEmailClient(email));
+    }
+
+    @Scheduled(cron = "*/15 * * * * *")
+    public void alert() {
+        log.info("alert");
     }
 
     private Vehicule findEntity(Long id) {

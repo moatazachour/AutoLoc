@@ -1,7 +1,6 @@
 package tn.esprit.moatazachour4ssa15.Services;
 
 import tn.esprit.moatazachour4ssa15.Domain.CategorieVehicule;
-import tn.esprit.moatazachour4ssa15.Domain.Vehicule;
 import tn.esprit.moatazachour4ssa15.Web.DTO.VehiculeRequestDTO;
 import tn.esprit.moatazachour4ssa15.Web.DTO.VehiculeResponseDTO;
 
@@ -36,5 +35,9 @@ public interface IVehiculeService {
     List<VehiculeResponseDTO> getByCategoryAndTarifJournalierBetween(CategorieVehicule category, BigDecimal min, BigDecimal max);
 
     List<VehiculeResponseDTO> getByCategoryAndNomAgence(CategorieVehicule category, String nomAgence);
+
+    List<VehiculeResponseDTO> getVehiculeWithEmailClient(String email);
+
+    void alert();
 
 }
