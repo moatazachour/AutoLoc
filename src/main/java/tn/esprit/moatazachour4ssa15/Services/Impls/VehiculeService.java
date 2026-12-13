@@ -151,10 +151,10 @@ public class VehiculeService implements IVehiculeService {
                 .toResponseDtoList(vehiculeRepository.getVehiculeWithEmailClient(email));
     }
 
-    @Scheduled(cron = "*/15 * * * * *")
-    public void alert() {
-        log.info("alert");
-    }
+//    @Scheduled(cron = "*/15 * * * * *")
+//    public void alert() {
+//        log.info("alert");
+//    }
 
     private Vehicule findEntity(Long id) {
         return vehiculeRepository.findById(id).orElseThrow(() ->

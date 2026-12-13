@@ -38,6 +38,6 @@ public interface IVehiculeService {
 
     List<VehiculeResponseDTO> getVehiculeWithEmailClient(String email);
 
-    void alert();
+    //void alert();
 
 }
